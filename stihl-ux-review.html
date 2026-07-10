@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happening Design — Opportunities to Strengthen the STIHL USA Digital Experience</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Source+Serif+4:ital,wght@0,500;0,600;0,700;0,900;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --font-body: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+
+    /* 8px spacing system */
+    --space-1: 8px;
+    --space-2: 16px;
+    --space-3: 24px;
+    --space-4: 32px;
+    --space-5: 40px;
+    --space-6: 48px;
+    --space-7: 64px;
+    --space-8: 80px;
+    --space-9: 96px;
+    --space-10: 128px;
+
+    --bg: oklch(97.3% 0.006 78);
+    --bg-elev: oklch(99% 0.003 80);
+    --bg-soft: oklch(95% 0.008 76);
+
+    --text: oklch(28% 0.014 50);
+    --text-strong: oklch(15% 0.012 45);
+    --text-soft: oklch(43% 0.013 55);
+    --text-mute: oklch(56% 0.011 60);
+
+    --border: oklch(89% 0.006 70);
+    --border-strong: oklch(80% 0.011 65);
+
+    --accent: oklch(60% 0.155 42);
+    --accent-strong: oklch(46% 0.145 38);
+    --accent-soft: oklch(95.5% 0.03 50);
+
+    --ink: oklch(15% 0.012 45);
+    --ink-soft: oklch(93% 0.006 70);
+
+    --good: oklch(46% 0.095 150);
+    --good-soft: oklch(94% 0.04 150);
+    --warn: oklch(51% 0.105 70);
+    --warn-soft: oklch(94% 0.05 75);
+    --bad: oklch(51% 0.145 25);
+    --bad-soft: oklch(94% 0.05 25);
+
+    --shadow-xs: 0 1px 2px oklch(20% 0.01 50 / 0.05);
+    --shadow-soft: 0 1px 2px oklch(20% 0.02 50 / 0.03), 0 8px 24px oklch(20% 0.02 50 / 0.05), 0 24px 48px oklch(20% 0.02 50 / 0.04);
+    --shadow-soft-lg: 0 2px 4px oklch(20% 0.02 50 / 0.04), 0 16px 40px oklch(20% 0.02 50 / 0.06), 0 40px 80px oklch(20% 0.02 50 / 0.06);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --radius-lg: 28px;
+    --maxw: 1200px;
+    --rail: 160px;
+  }
+  :root[data-theme="dark"] {
+    --bg: oklch(20% 0.012 50);
+    --bg-elev: oklch(24% 0.013 50);
+    --bg-soft: oklch(27.5% 0.014 50);
+
+    --text: oklch(88% 0.012 70);
+    --text-strong: oklch(97% 0.006 75);
+    --text-soft: oklch(74% 0.014 65);
+    --text-mute: oklch(58% 0.012 60);
+
+    --border: oklch(36% 0.013 55);
+    --border-strong: oklch(46% 0.016 55);
+
+    --accent: oklch(72% 0.135 48);
+    --accent-strong: oklch(80% 0.11 52);
+    --accent-soft: oklch(31% 0.04 45);
+
+    --ink: oklch(92% 0.008 70);
+    --ink-soft: oklch(26% 0.012 50);
+
+    --good: oklch(75% 0.11 150);
+    --good-soft: oklch(29% 0.045 150);
+    --warn: oklch(78% 0.1 75);
+    --warn-soft: oklch(31% 0.05 75);
+    --bad: oklch(72% 0.125 25);
+    --bad-soft: oklch(31% 0.06 25);
+
+    --shadow-xs: 0 1px 2px oklch(0% 0 0 / 0.25);
+    --shadow-soft: 0 1px 2px oklch(0% 0 0 / 0.2), 0 8px 24px oklch(0% 0 0 / 0.28), 0 24px 48px oklch(0% 0 0 / 0.24);
+    --shadow-soft-lg: 0 2px 4px oklch(0% 0 0 / 0.22), 0 16px 40px oklch(0% 0 0 / 0.32), 0 40px 80px oklch(0% 0 0 / 0.34);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: hidden; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 17.5px;
+    line-height: 1.74;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background .3s ease, color .3s ease;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) clamp(24px, 4vw, 48px);
+    backdrop-filter: saturate(180%) blur(18px);
+    background: color-mix(in oklch, var(--bg-elev) 92%, transparent);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand-mark {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: var(--text-strong);
+  }
+  .brand-mark span:not(.brand-dot) {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    font-size: 16px;
+  }
+  .brand-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-sm);
+    flex: none;
+    background: #fff;
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+  .brand-dot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-mark small {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--text-mute);
+    font-size: 11.5px;
+    letter-spacing: .05em;
+    margin-top: 2px;
+  }
+
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-soft);
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-family: var(--font-body);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
+  }
+  .toggle:hover { border-color: var(--accent-strong); color: var(--accent-strong); }
+  .toggle svg { width: 15px; height: 15px; }
+
+  /* ---------- Progress bar ---------- */
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    z-index: 60;
+    background: var(--accent);
+    transition: width .1s linear;
+  }
+
+  /* ---------- Layout ---------- */
+  main {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: clamp(48px, 5vw, 72px) clamp(24px, 4vw, 48px) 128px;
+  }
+
+  /* ---------- Hero (cover / closing) ---------- */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    padding: clamp(48px, 7vw, 96px) clamp(32px, 6vw, 80px);
+    background:
+      linear-gradient(148deg, color-mix(in oklch, var(--accent-soft) 55%, transparent) 0%, transparent 42%),
+      var(--bg-elev);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft-lg);
+    margin-bottom: var(--space-8);
+  }
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin-bottom: var(--space-4);
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 5.4vw, 60px);
+    line-height: 1.08;
+    letter-spacing: -.015em;
+    margin: 0 0 var(--space-4);
+    font-weight: 700;
+    max-width: 34ch;
+    text-wrap: balance;
+  }
+  @media (max-width: 620px) { .hero h1 { max-width: 22ch; } }
+  .hero p.sub {
+    font-size: clamp(18px, 2.4vw, 21px);
+    color: var(--text-soft);
+    margin: 0 0 var(--space-5);
+    max-width: 58ch;
+  }
+  .meta-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 520px) { .meta-row { grid-template-columns: 1fr; gap: var(--space-2); } }
+  .meta-row div { padding: var(--space-1) 0; }
+  .meta-row .m-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .13em;
+    color: var(--text-mute);
+    margin-bottom: var(--space-1);
+  }
+  .meta-row .m-val {
+    font-weight: 700;
+    color: var(--text-strong);
+  }
+  .confidential {
+    margin-top: var(--space-5);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 12.5px;
+    color: var(--text-mute);
+    font-weight: 600;
+    letter-spacing: .03em;
+  }
+
+  /* ---------- Typography ---------- */
+  section { margin-bottom: clamp(80px, 10vw, 136px); scroll-margin-top: 96px; }
+  h2 {
+    font-family: var(--font-display);
+    font-size: clamp(29px, 3.6vw, 41px);
+    letter-spacing: -.015em;
+    line-height: 1.18;
+    margin: 0 0 var(--space-2);
+    font-weight: 700;
+  }
+  h3 {
+    font-size: 13.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin: 0 0 var(--space-3);
+    font-weight: 800;
+    color: var(--text-strong);
+  }
+  h4 {
+    font-size: 11.5px;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    margin: var(--space-4) 0 var(--space-2);
+    font-weight: 800;
+    color: var(--accent-strong);
+  }
+  p {
+    margin: 0 0 var(--space-3);
+    color: var(--text-soft);
+    max-width: 74ch;
+  }
+  .lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.52;
+    color: var(--text);
+    max-width: 56ch;
+  }
+  .spaced-top { margin-top: var(--space-5); }
+  .spaced-top-sm { margin-top: var(--space-3); }
+  .compact { margin-bottom: 0; }
+
+  .section-head { margin-bottom: var(--space-4); }
+  .section-head p { margin-bottom: 0; max-width: 72ch; }
+
+  .kicker {
+    font-family: var(--font-body);
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+
+  a {
+    color: var(--accent-strong);
+    text-decoration: none;
+    border-bottom: 1px solid currentColor;
+    text-underline-offset: 3px;
+  }
+
+  /* ---------- Deck rail (asymmetric section frame) ---------- */
+  .deck {
+    display: grid;
+    grid-template-columns: var(--rail) minmax(0, 1fr);
+    gap: clamp(32px, 4.5vw, 72px);
+    border-top: 1px solid transparent;
+    border-image: linear-gradient(90deg, transparent, var(--border-strong) 12%, var(--border-strong) 88%, transparent) 1;
+    padding-top: var(--space-6);
+  }
+  .deck-rail {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+    padding-top: var(--space-1);
+  }
+  .deck-body { min-width: 0; }
+  @media (max-width: 800px) {
+    .deck { grid-template-columns: 1fr; }
+    .deck-rail { position: static; margin-bottom: var(--space-3); }
+  }
+
+  /* ---------- Cards ---------- */
+  .card {
+    background:
+      linear-gradient(180deg, color-mix(in oklch, var(--bg-elev) 100%, transparent) 0%, color-mix(in oklch, var(--bg-elev) 92%, var(--bg-soft) 8%) 100%),
+      var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(32px, 3.6vw, 44px);
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow .3s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+  }
+  .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-soft-lg); }
+  .card + .card { margin-top: var(--space-4); }
+
+  .grid { display: grid; gap: var(--space-4); align-items: stretch; }
+  .grid > .card, .grid > .card + .card { height: 100%; margin-top: 0; display: flex; flex-direction: column; }
+  .grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 720px) { .grid.cols-2, .grid.cols-3 { grid-template-columns: 1fr; } }
+
+  .mini-list { list-style: none; margin: 0; padding: 0; }
+  .mini-list li {
+    position: relative;
+    padding: var(--space-1) 0 var(--space-1) var(--space-4);
+    color: var(--text-soft);
+  }
+  .mini-list li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 15px;
+    width: 6px;
+    height: 6px;
+    background: var(--border-strong);
+  }
+
+  /* ---------- Opportunity number tag ---------- */
+  .opp-badge { display: inline-flex; margin-bottom: var(--space-3); }
+  .opp-num {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--bg-elev);
+    background: linear-gradient(155deg, var(--ink), color-mix(in oklch, var(--ink) 80%, var(--accent) 20%));
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+  .deck-rail .opp-badge { margin-bottom: 0; }
+
+  /* ---------- Callouts ---------- */
+  .callout {
+    border-radius: var(--radius-sm);
+    border: none;
+    padding: var(--space-4) var(--space-5);
+    background: color-mix(in oklch, var(--good-soft) 45%, var(--bg-elev) 55%);
+    margin: 0 0 var(--space-3);
+  }
+  .callout .c-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--good);
+    margin-bottom: var(--space-1);
+  }
+  .callout p { margin: 0; color: var(--text-soft); max-width: none; }
+  .callout.brand {
+    background: var(--ink-soft);
+  }
+  .callout.brand .c-title { color: var(--text-strong); }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    margin: var(--space-1) 0;
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-4);
+  }
+  @media (max-width: 720px){ .impact-grid { grid-template-columns: 1fr; gap: var(--space-4); } }
+  .impact-cell { padding: 0; }
+  .impact-cell h4 { margin-top: 0; }
+  .impact-cell p { margin: 0; font-size: 15px; color: var(--text-soft); max-width: none; }
+
+  .evidence-note {
+    font-size: 13.5px;
+    font-style: italic;
+    color: var(--text-mute);
+    padding: var(--space-1) 0 0;
+    margin: 0;
+    max-width: none;
+  }
+  .tag-evidence {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-mute);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-2);
+    margin-top: var(--space-3);
+  }
+  .evidence-shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg-soft);
+    box-shadow: var(--shadow-soft);
+  }
+  .evidence-shot + .tag-evidence { border-top: none; padding-top: var(--space-1); }
+
+  .conf {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: .02em;
+    padding: var(--space-1) var(--space-2);
+    border-radius: 999px;
+  }
+  .conf.high { color: var(--good); background: var(--good-soft); }
+  .conf.medium { color: var(--warn); background: var(--warn-soft); }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--bg-elev);
+    font-size: 15px;
+    min-width: 520px;
+  }
+  thead th {
+    text-align: left;
+    font-size: 11.5px;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+    font-weight: 800;
+    padding: var(--space-3) var(--space-4);
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--border);
+  }
+  tbody td {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-soft);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr { transition: background .15s ease; }
+  tbody tr:hover { background: var(--bg-soft); }
+  td.lead-cell { font-weight: 700; color: var(--text-strong); }
+
+  /* ---------- Metric tiles ---------- */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 760px){ .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 420px){ .metrics { grid-template-columns: 1fr; } }
+  .metric {
+    border-left: 1px solid var(--border);
+    padding: var(--space-4) var(--space-4) var(--space-1);
+  }
+  .metric:first-child { border-left: none; }
+  @media (max-width: 760px){ .metric:nth-child(2n+1) { border-left: none; } }
+  @media (max-width: 420px){ .metric { border-left: none; border-top: 1px solid var(--border); } .metric:first-child{ border-top:none; } }
+  .metric .num { font-family: var(--font-display); font-size: 40px; font-weight: 700; letter-spacing: -.01em; line-height: 1; }
+  .metric .lbl {
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--text-mute);
+    margin-top: var(--space-2);
+  }
+  .metric .desc { font-size: 13.5px; color: var(--text-soft); margin-top: var(--space-2); line-height: 1.6; max-width: none; }
+  .metric.low .num { color: var(--bad); }
+  .metric.mid .num { color: var(--warn); }
+  .metric.ok .num { color: var(--good); }
+
+  /* ---------- Divider label ---------- */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0 0 var(--space-4);
+  }
+  .divider::before,
+  .divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(90deg, transparent, var(--border) 30%, var(--border) 70%, transparent);
+  }
+  .divider::before { background: linear-gradient(90deg, transparent, var(--border)); }
+  .divider::after { background: linear-gradient(90deg, var(--border), transparent); }
+  .divider span {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--text-mute);
+  }
+
+  /* ---------- Phase roadmap ---------- */
+  .phase {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-3);
+    align-items: start;
+  }
+  .phase-num {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-sm);
+    flex: none;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 17px;
+    color: var(--bg-elev);
+    background: linear-gradient(155deg, var(--ink), color-mix(in oklch, var(--ink) 80%, var(--accent) 20%));
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    text-align: center;
+    color: var(--text-mute);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .03em;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+  }
+
+  .stack > * + * { margin-top: var(--space-4); }
+  ul.plain { padding-left: var(--space-3); color: var(--text-soft); margin: 0 0 var(--space-3); }
+  ul.plain li { margin: var(--space-1) 0; }
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- Credit marquee ---------- */
+  .credit-bar {
+    overflow: hidden;
+    background: oklch(52% 0.21 265);
+    padding: 18px 0;
+  }
+  .credit-track {
+    display: flex;
+    align-items: center;
+    width: max-content;
+    animation: credit-scroll 26s linear infinite;
+  }
+  .credit-bar:hover .credit-track { animation-play-state: paused; }
+  .credit-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    color: oklch(94% 0.03 265 / .82);
+    white-space: nowrap;
+    padding: 0 14px;
+  }
+  .credit-item a {
+    color: #fff;
+    font-weight: 800;
+    border-bottom: none;
+    text-decoration: none;
+  }
+  .credit-item a:hover { text-decoration: underline; }
+  .credit-item .heart { color: #fff; }
+
+  @keyframes credit-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .credit-track { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="brand-mark">
+    <span class="brand-dot"><img src="images/happening-logo.png" alt="Happening Design logo"></span>
+    <span>Happening Design<small>STIHL USA · UX Review</small></span>
+  </div>
+  <button class="toggle" id="themeToggle" aria-label="Toggle color theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+    <span id="themeLabel">Dark</span>
+  </button>
+</header>
+
+<main>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" aria-label="Title">
+    <span class="eyebrow">Happening Design</span>
+    <h1>Opportunities to Strengthen the STIHL USA Digital Experience</h1>
+    <p class="sub">A strategic review of key customer journeys across product discovery, evaluation, dealer-enabled purchasing, and overall experience quality.</p>
+    <div class="meta-row">
+      <div><div class="m-label">Prepared By</div><div class="m-val">Happening Design</div></div>
+      <div><div class="m-label">Date</div><div class="m-val">July 2026</div></div>
+      <div><div class="m-label">Classification</div><div class="m-val">Sensitive &amp; Confidential</div></div>
+    </div>
+    <div class="confidential">🔒 Sensitive &amp; Confidential · Happening © 2026</div>
+  </section>
+
+  <!-- ===== EXECUTIVE SUMMARY ===== -->
+  <section id="summary">
+    <div class="deck">
+      <div class="deck-rail"><span class="kicker">Executive Summary</span></div>
+      <div class="deck-body">
+        <div class="section-head">
+          <h2>A review focused on confidence, friction, and continued evolution</h2>
+        </div>
+        <p>As part of our review of the STIHL USA digital experience, we evaluated key customer journeys across product discovery, product evaluation, dealer-enabled purchasing, and overall experience quality. The objective was to identify opportunities that could further strengthen customer confidence, reduce friction, and support the continued evolution of STIHL's digital experience.</p>
+
+        <h3 class="spaced-top">Areas Reviewed</h3>
+        <div class="grid cols-2">
+          <div class="card">
+            <h4 class="section-label" style="margin-top:0;">Customer Experience</h4>
+            <ul class="mini-list">
+              <li>Product discovery</li>
+              <li>Product evaluation</li>
+              <li>Dealer-enabled purchase journey</li>
+              <li>Customer guidance</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h4 class="section-label" style="margin-top:0;">Platform Experience</h4>
+            <ul class="mini-list">
+              <li>Experience reliability</li>
+              <li>Performance</li>
+              <li>Accessibility</li>
+              <li>Experience consistency</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="spaced-top">Key Opportunity Areas</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Opportunity</th><th>Why It Matters</th></tr></thead>
+            <tbody>
+              <tr><td class="lead-cell">Helping Customers Choose the Right Products</td><td>Reduce uncertainty and increase confidence during product selection.</td></tr>
+              <tr><td class="lead-cell">Preserving Customer Purchase Intent</td><td>Help customers continue their journey even when online purchasing isn't immediately available.</td></tr>
+              <tr><td class="lead-cell">Supporting Customers Throughout the Buying Journey</td><td>Provide timely guidance that helps customers make informed decisions.</td></tr>
+              <tr><td class="lead-cell">Maintaining a Reliable Digital Experience</td><td>Reinforce trust through a fast, dependable, and consistent experience.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="spaced-top">These observations are intended to highlight opportunities that may further strengthen an already strong digital foundation. Rather than focusing solely on interface improvements, they explore opportunities across customer journeys, decision support, and service experience that could contribute to stronger customer outcomes and continued digital growth.</p>
+
+        <p class="evidence-note">*This review is based on publicly accessible customer journeys and observable interactions with the current STIHL USA website. It is intended as a strategic conversation starter rather than a comprehensive usability assessment.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE OPPORTUNITY OVERVIEW ===== -->
+  <section id="overview">
+    <div class="deck">
+      <div class="deck-rail"><span class="kicker">Experience Opportunity Overview</span></div>
+      <div class="deck-body">
+        <div class="section-head">
+          <h2>Supporting the Next Phase of STIHL's Digital Experience</h2>
+          <p>Across the customer journey, we identified four opportunity areas that have the potential to further strengthen the digital experience. These observations are based on publicly accessible interactions and are intended to support continued optimization of the platform while aligning with STIHL's customer-first, dealer-enabled commerce strategy.</p>
+        </div>
+
+        <div class="stack">
+          <div class="card">
+            <div class="opp-badge"><span class="opp-num">Opportunity 1</span></div>
+            <h3 style="font-family:var(--font-display); font-size:21px; text-transform:none; letter-spacing:-.01em; font-weight:700; color:var(--text-strong);">Helping Customers Choose the Right Product Configuration</h3>
+            <h4 style="margin-top:24px;">Observation</h4>
+            <p>Some products, particularly within the battery ecosystem, rely on technical specifications and model names that may be difficult for less experienced customers to compare and understand.</p>
+            <div class="callout"><div class="c-title">Potential Value</div><p>Help customers make more informed purchasing decisions, reduce uncertainty, and increase confidence when selecting compatible products.</p></div>
+          </div>
+
+          <div class="card">
+            <div class="opp-badge"><span class="opp-num">Opportunity 2</span></div>
+            <h3 style="font-family:var(--font-display); font-size:21px; text-transform:none; letter-spacing:-.01em; font-weight:700; color:var(--text-strong);">Preserving Customer Purchase Intent</h3>
+            <h4 style="margin-top:24px;">Observation</h4>
+            <p>Customers may encounter a disabled purchase path when their selected dealer has not enabled online purchasing, leaving limited options to continue their journey.</p>
+            <div class="callout"><div class="c-title">Potential Value</div><p>Reduce purchase abandonment, improve customer confidence, and create additional opportunities to connect customers with participating dealers.</p></div>
+          </div>
+
+          <div class="card">
+            <div class="opp-badge"><span class="opp-num">Opportunity 3</span></div>
+            <h3 style="font-family:var(--font-display); font-size:21px; text-transform:none; letter-spacing:-.01em; font-weight:700; color:var(--text-strong);">Helping Customers Make Confident Purchase Decisions</h3>
+            <h4 style="margin-top:24px;">Observation</h4>
+            <p>Product pages provide detailed specifications and feature information. However, customers who are less familiar with STIHL's product range may still benefit from additional guidance that helps translate technical information into confident purchase decisions.</p>
+            <div class="callout"><div class="c-title">Potential Value</div><p>Help customers select the most suitable product with greater confidence, reduce uncertainty during evaluation, and create a more supportive buying experience across the customer journey.</p></div>
+          </div>
+
+          <div class="card">
+            <div class="opp-badge"><span class="opp-num">Opportunity 4</span></div>
+            <h3 style="font-family:var(--font-display); font-size:21px; text-transform:none; letter-spacing:-.01em; font-weight:700; color:var(--text-strong);">Maintaining a Reliable Digital Experience</h3>
+            <h4 style="margin-top:24px;">Observation</h4>
+            <p>A small number of experience consistency issues, including slow page loads and broken links, may interrupt customer journeys and affect overall confidence in the digital experience.</p>
+            <div class="callout"><div class="c-title">Potential Value</div><p>Create a faster, more dependable experience that reinforces trust and supports successful task completion.</p></div>
+          </div>
+        </div>
+
+        <h3 class="spaced-top">Potential Outcomes</h3>
+        <div class="grid cols-2">
+          <div class="card"><ul class="mini-list"><li>Increase customer confidence during product selection</li><li>Preserve purchase intent across dealer-enabled journeys</li></ul></div>
+          <div class="card"><ul class="mini-list"><li>Reduce friction throughout the buying experience</li><li>Strengthen trust through a reliable and consistent digital experience</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETAILED ASSESSMENT INTRO ===== -->
+  <section id="detailed">
+    <div class="divider"><span>Detailed Opportunity Assessment</span></div>
+    <div class="section-head">
+      <h2>Understanding opportunities to strengthen the digital customer experience</h2>
+      <p>The following observations are based on publicly accessible customer journeys and are intended to highlight opportunities that may further strengthen STIHL's digital experience while supporting its dealer-enabled commerce strategy.</p>
+    </div>
+  </section>
+
+  <!-- ===== OPPORTUNITY 01 ===== -->
+  <section id="opp01">
+    <div class="deck">
+      <div class="deck-rail"><div class="opp-badge"><span class="opp-num">Opportunity 01</span></div></div>
+      <div class="deck-body">
+        <h2>Helping Customers Choose the Right Product Configuration</h2>
+        <p class="lead">Helping customers confidently navigate STIHL's product ecosystem can simplify decision-making, reduce purchase hesitation, and reinforce trust in the brand.</p>
+
+        <div class="card spaced-top-sm">
+          <h3>1. Business Context</h3>
+          <p>As STIHL continues to expand its portfolio of battery-powered products and compatible accessories, helping customers confidently identify the right product configuration becomes increasingly important. While experienced users may already understand the battery ecosystem, first-time buyers often need additional context to make informed purchasing decisions.</p>
+          <p class="compact">A guided product selection experience can reduce uncertainty while complementing the expertise provided through STIHL's authorized dealer network.</p>
+        </div>
+
+        <div class="card spaced-top-sm">
+          <h3>2. Current Observation</h3>
+          <h4 style="margin-top:0;">Observation</h4>
+          <p>During our review, we observed that customers are presented with multiple purchasing configurations, including battery-inclusive kits (AK 10 and AK 20) and a tool-only option. While these options provide flexibility, customers who are unfamiliar with STIHL's battery ecosystem may need additional guidance to understand the differences between each configuration, determine which option best suits their needs, and identify whether they already own compatible batteries and chargers.</p>
+          <img class="evidence-shot" src="images/opp01-fsa57-product-page.png" alt="STIHL USA product detail page for the FSA 57 Battery Powered Grass Trimmer, showing the FSA 57 Set w/AK 20, FSA 57 Set w/AK 10, and FSA 57 Unit Only purchasing configurations.">
+          <ul class="mini-list" style="margin-top:24px;">
+            <li>Multiple product configurations available</li>
+            <li>Customers may need additional guidance to understand which configuration best fits their needs.</li>
+          </ul>
+          <div class="tag-evidence">📄 Evidence: Product Detail Page – FSA 57 Battery Powered Grass Trimmer.</div>
+        </div>
+
+        <h3 style="margin-top:48px;">3. Potential Impact</h3>
+        <div class="impact-grid">
+          <div class="impact-cell"><h4>Customer</h4><p>Customers who are new to the STIHL ecosystem may spend additional time comparing product configurations or seeking external guidance before making a purchase decision.</p></div>
+          <div class="impact-cell"><h4>Business</h4><p>Additional effort during product selection may increase decision hesitation, particularly for first-time buyers, and reduce confidence in the purchasing journey.</p></div>
+          <div class="impact-cell"><h4>Brand</h4><p>Helping customers choose the right configuration more confidently reinforces STIHL's reputation for quality, expertise, and ease of ownership.</p></div>
+        </div>
+
+        <div class="card spaced-top">
+          <h3>4. How Leading Brands Approach This</h3>
+          <p>Several leading outdoor equipment and home improvement brands simplify product selection by helping customers choose the right product based on their needs rather than expecting them to compare technical specifications.</p>
+          <h4>Common approaches include:</h4>
+          <ul class="mini-list">
+            <li>Guided product finders based on intended use</li>
+            <li>Product comparison tools highlighting practical differences</li>
+            <li>Compatibility guidance for batteries, chargers and accessories</li>
+            <li>First-time buyer recommendations</li>
+          </ul>
+          <h4 style="margin-top:32px;">Examples</h4>
+          <div class="grid cols-2" style="margin-top:8px;">
+            <div class="impact-cell" style="border-top:1px solid var(--border); padding-top:24px;"><h4 style="margin-top:0;">Ryobi</h4><p>Ryobi presents "Tool Only" and "Battery + Charger Kit" options side by side, making it easy for customers to understand available configurations before purchasing.</p><img class="evidence-shot" src="images/opp01-example-ryobi.png" alt="Ryobi product page showing Tool Only and Battery/Charger toolkit options presented side by side."></div>
+            <div class="impact-cell" style="border-top:1px solid var(--border); padding-top:24px;"><h4 style="margin-top:0;">Ego</h4><p>EGO Power+ presents product configurations side by side, clearly highlighting what is included in each option. This helps customers quickly understand the differences between kit and tool-only variants before making a purchase decision.</p><img class="evidence-shot" src="images/opp01-example-ego.png" alt="EGO Power+ product comparison page showing the battery-and-charger kit and tool-only configurations side by side."></div>
+          </div>
+        </div>
+
+        <div class="card spaced-top-sm">
+          <h3>5. Strategic Considerations</h3>
+          <p>As STIHL's battery ecosystem continues to evolve, there is an opportunity to further support customers at the point of product selection by making configuration choices easier to understand.</p>
+          <h4>Potential approaches could include:</h4>
+          <ul class="mini-list">
+            <li>Clearly explaining the differences between each purchase configuration.</li>
+            <li>Helping customers identify which option is most suitable based on whether they already own compatible batteries and chargers.</li>
+            <li>Providing contextual product comparisons using customer-friendly language rather than technical terminology alone.</li>
+            <li>Introducing guided product selection experiences that simplify decision-making while complementing the expertise of STIHL's dealer network.</li>
+          </ul>
+          <p class="spaced-top compact"><em>These considerations are intended as strategic opportunities for discussion rather than prescriptive recommendations.</em></p>
+        </div>
+
+        <div class="card" style="margin-top:32px;">
+          <h3>6. Evidence &amp; Confidence</h3>
+          <h4 style="margin-top:0;">Evidence Source</h4>
+          <p>Publicly accessible product detail page for the FSA 57 Battery Powered Grass Trimmer.</p>
+          <span class="conf high">Confidence Level: High</span>
+          <p class="evidence-note">*This observation is based on direct interaction with the current product selection experience. It highlights an opportunity to further simplify decision-making for customers who may be new to STIHL's battery ecosystem.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPPORTUNITY 02 ===== -->
+  <section id="opp02">
+    <div class="deck">
+      <div class="deck-rail"><div class="opp-badge"><span class="opp-num">Opportunity 02</span></div></div>
+      <div class="deck-body">
+        <h2>Supporting Customers When Online Purchasing Isn't Available</h2>
+        <p class="lead">As STIHL expands its dealer-enabled ecommerce marketplace, providing clear and seamless pathways when online purchasing isn't available can help maintain customer momentum while reinforcing the strength of its dealer network.</p>
+
+        <div class="card" style="margin-top:32px;">
+          <h3>1. Business Context</h3>
+          <p>STIHL's dealer-enabled ecommerce marketplace is designed to combine the convenience of digital shopping with the expertise and service offered by its extensive network of authorized dealers. As dealer participation continues to grow, there may be situations where online purchasing is unavailable for a customer's selected dealer.</p>
+          <p style="margin-bottom:0;">Supporting customers during these moments presents an opportunity to create a more seamless experience while remaining true to STIHL's dealer-first approach.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>2. Current Observation</h3>
+          <h4 style="margin-top:0;">Observation</h4>
+          <p>During our review, we observed scenarios where the selected dealer does not support online purchasing, resulting in the Add to Cart action being unavailable.</p>
+          <p>The experience appropriately offers alternative options such as Find My Local Dealer, Pickup In-Store, and Select Dealer. However, customers who begin their journey expecting to complete an online purchase may benefit from clearer guidance on the most appropriate next step and greater visibility into their available options.</p>
+          <img class="evidence-shot" src="images/opp02-wp300-dealer-unavailable.png" alt="STIHL USA product page for the WP 300 showing Add to Cart unavailable and Pickup In-Store marked Not Available Online for the selected dealer.">
+          <ul class="mini-list" style="margin-top:24px;">
+            <li>Customers have limited next-step options when online purchasing isn't available.</li>
+            <li>Changing dealers may restore online purchasing, but this path may not be immediately apparent.</li>
+          </ul>
+          <div class="tag-evidence">📄 Evidence: Product Detail Page – Online purchasing unavailable for the selected dealer.</div>
+        </div>
+
+        <h3 style="margin-top:48px;">3. Potential Impact</h3>
+        <div class="impact-grid">
+          <div class="impact-cell"><h4>Customer</h4><p>Customers may need to transition from an online purchasing journey to an in-store purchasing journey without a clear understanding of which option best fits their needs.</p></div>
+          <div class="impact-cell"><h4>Business</h4><p>Providing greater clarity during these transition points may help preserve customer intent, improve visibility into unmet demand, and encourage continued engagement within the dealer network.</p></div>
+          <div class="impact-cell"><h4>Brand</h4><p>A seamless transition between digital and dealer-assisted experiences reinforces STIHL's commitment to reliability, customer service, and its trusted dealer ecosystem.</p></div>
+        </div>
+
+        <div class="card" style="margin-top:48px;">
+          <h3>4. How Leading Brands Support Purchase Continuity</h3>
+          <p>Many dealer and retailer ecosystems provide customers with alternative fulfilment options when their preferred purchase method is unavailable.</p>
+          <h4>Examples include:</h4>
+          <ul class="mini-list">
+            <li>Suggesting nearby participating retailers</li>
+            <li>Reserve online, collect in store</li>
+            <li>Notify me when available</li>
+            <li>Save product for later</li>
+            <li>Request dealer assistance</li>
+          </ul>
+          <h4 style="margin-top:32px;">Examples</h4>
+          <div class="grid cols-2" style="margin-top:8px;">
+            <div class="impact-cell" style="border-top:1px solid var(--border); padding-top:24px;"><h4 style="margin-top:0;">John Deere</h4><p>John Deere preserves customer purchase intent by providing prominent dealer-focused actions alongside additional next steps, ensuring customers can continue their journey even when online purchasing is not the primary path.</p><img class="evidence-shot" src="images/opp02-example-john-deere.png" alt="John Deere product page with a prominent Find a Dealer action alongside Build Your Own and other next steps."></div>
+            <div class="impact-cell" style="border-top:1px solid var(--border); padding-top:24px;"><h4 style="margin-top:0;">Trek Bikes</h4><p>Trek Bikes preserves customer purchase intent by guiding customers to nearby authorized retailers while providing clear next steps to continue their purchase journey.</p><img class="evidence-shot" src="images/opp02-example-trek-bikes.png" alt="Trek Bikes product page with prominent Find a Retailer and Find in Store actions alongside product details."></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>5. Strategic Considerations</h3>
+          <p>As the dealer-enabled marketplace continues to evolve, there is an opportunity to further support customers when online purchasing is unavailable.</p>
+          <h4>Potential areas to explore include:</h4>
+          <ul class="mini-list">
+            <li>Providing clearer explanations for why online purchasing is unavailable.</li>
+            <li>Helping customers compare nearby participating dealers where appropriate.</li>
+            <li>Offering the ability to save products, register purchase interest, or receive availability updates.</li>
+            <li>Providing clearer guidance on available fulfilment options, including dealer assistance and in-store purchasing.</li>
+            <li>Capturing customer intent to better understand where demand exists across the dealer network.</li>
+          </ul>
+          <p style="margin:24px 0 0;"><em>These considerations are intended to strengthen the existing dealer-first commerce model rather than replace it.</em></p>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>6. Evidence &amp; Confidence</h3>
+          <h4 style="margin-top:0;">Evidence Source</h4>
+          <p>Publicly accessible product pages where online purchasing is unavailable for the selected dealer.</p>
+          <span class="conf high">Confidence Level: High</span>
+          <p class="evidence-note">*This observation is based on direct interaction with the current purchase journey and reflects an opportunity to strengthen customer guidance within the existing dealer-enabled commerce model.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPPORTUNITY 03 ===== -->
+  <section id="opp03">
+    <div class="deck">
+      <div class="deck-rail"><div class="opp-badge"><span class="opp-num">Opportunity 03</span></div></div>
+      <div class="deck-body">
+        <h2>Helping Customers Make Confident Purchase Decisions</h2>
+        <p class="lead">Customers have different levels of product knowledge and experience. Providing timely, contextual guidance throughout the buying journey can simplify decision-making, build confidence, and strengthen the overall digital experience.</p>
+
+        <div class="card" style="margin-top:32px;">
+          <h3>1. Business Context</h3>
+          <p>STIHL offers a broad portfolio of professional and consumer products, each designed for different applications, power systems and user needs. While product pages communicate detailed technical information, some customers—particularly first-time buyers or those unfamiliar with the product ecosystem—may benefit from additional guidance that simplifies the decision-making process.</p>
+          <p style="margin-bottom:0;">Providing contextual recommendations can help customers move from understanding product specifications to confidently selecting the solution that best fits their intended use.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>2. Current Observation</h3>
+          <h4 style="margin-top:0;">Observation</h4>
+          <p>Product pages contain comprehensive specifications and feature information, but customers are largely expected to interpret this information independently. Opportunities may exist to further support decision-making through contextual guidance based on intended use, product comparisons or guided recommendations.</p>
+          <div class="tag-evidence">📄 Evidence: Product detail pages and customer purchasing journey.</div>
+        </div>
+
+        <h3 style="margin-top:48px;">3. Potential Impact</h3>
+        <div class="impact-grid">
+          <div class="impact-cell"><h4>Customer</h4><p>Makes it easier to discover the right product without needing prior knowledge of STIHL's product range or terminology, reducing effort and increasing purchase confidence.</p></div>
+          <div class="impact-cell"><h4>Business</h4><p>Improves product discoverability, increases engagement across the catalog, and creates more opportunities for customers to progress toward purchase.</p></div>
+          <div class="impact-cell"><h4>Brand</h4><p>Positions STIHL as a trusted advisor by making its product portfolio more approachable and easier to navigate for both new and existing customers.</p></div>
+        </div>
+
+        <div class="card" style="margin-top:48px;">
+          <h3>4. How Leading Brands Provide Buying Guidance</h3>
+          <h4 style="margin-top:0;">Examples</h4>
+          <div class="impact-cell" style="margin-top:8px;"><h4 style="margin-top:0;">Apple</h4><p>Apple simplifies product comparison by presenting key differences side-by-side, enabling customers to evaluate options with confidence before making a purchase decision.</p><img class="evidence-shot" src="images/opp03-example-apple.png" alt="Apple product page comparing three MacBook models side by side, with specs, pricing, and Buy actions aligned for easy comparison."></div>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>5. Strategic Considerations</h3>
+          <h4 style="margin-top:0;">Potential experience improvements could include:</h4>
+          <ul class="mini-list">
+            <li>Guided product finder based on customer needs or intended use</li>
+            <li>Smarter category entry points (Homeowner, Professional, Commercial, etc.)</li>
+            <li>Task-based navigation ("Trim Grass", "Cut Firewood", "Clean Property")</li>
+            <li>Improved contextual recommendations while browsing</li>
+            <li>Better product comparison experiences</li>
+          </ul>
+          <p style="margin:24px 0 0;">These enhancements complement STIHL's dealer-first model by helping customers reach the most suitable solution before connecting with a dealer.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>6. Evidence &amp; Confidence</h3>
+          <h4 style="margin-top:0;">Evidence Source</h4>
+          <p>Review of product detail pages and customer purchase journeys.</p>
+          <span class="conf medium">Confidence Level: Medium</span>
+          <p class="evidence-note">*This observation is based on publicly accessible customer journeys. Validation through customer research and behavioral analytics would help identify the highest-value guidance opportunities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== OPPORTUNITY 04 ===== -->
+  <section id="opp04">
+    <div class="deck">
+      <div class="deck-rail"><div class="opp-badge"><span class="opp-num">Opportunity 04</span></div></div>
+      <div class="deck-body">
+        <h2>Maintaining a Consistent Reliable Digital Experience</h2>
+        <p class="lead">During our review, we identified a small number of experience consistency issues, including isolated broken links and opportunities for technical optimisation. While publicly available Core Web Vitals indicate a generally healthy experience, continued optimisation can help maintain the high-quality digital experience expected from a premium brand.</p>
+
+        <div class="card" style="margin-top:32px;">
+          <h3>1. Business Context</h3>
+          <p>As customers increasingly rely on digital channels to research products, compare options and connect with authorized dealers, maintaining a fast, reliable and consistent digital experience becomes essential.</p>
+          <p style="margin-bottom:0;">Beyond usability, technical experience quality influences customer trust, discoverability and the platform's ability to scale as new capabilities are introduced over time.</p>
+        </div>
+
+        <h3 style="margin-top:48px;">2. Current Observation</h3>
+        <img class="evidence-shot" src="images/opp04-lighthouse-report.png" alt="Google Lighthouse report for the STIHL USA website showing a Performance score of 39, Accessibility 88, Best Practices 73, and SEO 85." style="margin-top:0; margin-bottom:32px;">
+        <div class="metrics">
+          <div class="metric low"><div class="num">39</div><div class="lbl">Lighthouse Performance</div><div class="desc">Technical optimization opportunities identified. Opportunity to reduce journey interruptions by resolving isolated broken or unavailable pages.</div></div>
+          <div class="metric ok"><div class="num">88</div><div class="lbl">Accessibility</div><div class="desc">Opportunity to improve inclusive experiences.</div></div>
+          <div class="metric mid"><div class="num">73</div><div class="lbl">Best Practices</div><div class="desc">Opportunities to strengthen implementation quality.</div></div>
+          <div class="metric mid"><div class="num">85</div><div class="lbl">SEO</div><div class="desc">Additional improvements could enhance discoverability.</div></div>
+        </div>
+
+        <div class="card" style="margin-top:40px;">
+          <h4 style="margin-top:0;">Observation</h4>
+          <p>Our review indicates that the website delivers a generally stable experience, with Google's Core Web Vitals reporting healthy real-world user performance. At the same time, Google's Lighthouse audit identifies several technical optimization opportunities related to performance, accessibility, best practices and SEO.</p>
+          <p>In addition, a small number of isolated broken or unavailable pages were observed during our review.</p>
+          <p style="margin-bottom:24px;">Together, these represent opportunities to further strengthen the overall quality and consistency of the digital experience.</p>
+          <h4>Evidence:</h4>
+          <ul class="mini-list">
+            <li>Google Lighthouse / Page Speed Insights report.</li>
+            <li>Unavailable page identified during review.</li>
+          </ul>
+          <img class="evidence-shot" src="images/opp04-broken-page-example.png" alt="STIHL USA product listing page showing a broken filter state with a 'No results found' message for the Electric power type filter.">
+        </div>
+
+        <h3 style="margin-top:48px;">3. Potential Impact</h3>
+        <div class="impact-grid">
+          <div class="impact-cell"><h4>Customer</h4><p>Customers expect websites to respond quickly and consistently. Delays or unexpected dead ends can interrupt their journey and reduce confidence in completing their intended task.</p></div>
+          <div class="impact-cell"><h4>Business</h4><p>Improving experience reliability can contribute to smoother customer journeys, stronger engagement, and improved discoverability through search engines.</p></div>
+          <div class="impact-cell"><h4>Brand</h4><p>A reliable digital experience reinforces STIHL's reputation for quality, precision, and operational excellence.</p></div>
+        </div>
+
+        <div class="card" style="margin-top:48px;">
+          <h3>4. Strategic Considerations</h3>
+          <p>As the digital platform continues to evolve, there is an opportunity to establish ongoing monitoring and optimization practices that help maintain a consistently high-quality experience.</p>
+          <h4>Potential areas to explore include:</h4>
+          <ul class="mini-list">
+            <li>Continuous monitoring of Core Web Vitals and performance metrics.</li>
+            <li>Periodic audits to identify broken links and navigation issues.</li>
+            <li>Proactive experience health monitoring across critical customer journeys.</li>
+            <li>Prioritizing reliability improvements alongside new feature development.</li>
+          </ul>
+          <p style="margin:24px 0 0;">These considerations focus on sustaining a dependable customer experience as the platform grows over time.</p>
+        </div>
+
+        <div class="card" style="margin-top:24px;">
+          <h3>5. Evidence &amp; Confidence</h3>
+          <h4 style="margin-top:0;">Evidence Source</h4>
+          <p>Publicly accessible PageSpeed Insights report and observed website interactions.</p>
+          <span class="conf high">Confidence Level: High</span>
+          <p class="evidence-note">These observations are based on measurable performance indicators and direct interaction with the current website.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CROSS-OPPORTUNITY ENHANCEMENTS ===== -->
+  <section id="cross">
+    <div class="divider"><span>Cross-Opportunity Experience Enhancements</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Opportunity</th><th>Potential Experience Enhancement</th></tr></thead>
+        <tbody>
+          <tr><td class="lead-cell">Helping Customers Choose the Right Products</td><td>Guided Product Finder · Product Comparison · Battery Compatibility Guidance · Decision Support</td></tr>
+          <tr><td class="lead-cell">Preserving Customer Purchase Intent</td><td>Dealer Availability Guidance · Nearby Dealer Suggestions · Save for Later · Clear Next Steps</td></tr>
+          <tr><td class="lead-cell">Providing Better Support Throughout the Buying Journey</td><td>Contextual Product Guidance · Product Education · Guided Buying Experience · Personalized Recommendations</td></tr>
+          <tr><td class="lead-cell">Maintaining a Consistent &amp; Reliable Digital Experience</td><td>Experience Monitoring · Core Web Vitals Optimization · Broken Link Monitoring · Continuous Experience Reviews</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== STRATEGIC ROADMAP ===== -->
+  <section id="roadmap">
+    <div class="deck">
+      <div class="deck-rail"><span class="kicker">Strategic Roadmap</span></div>
+      <div class="deck-body">
+        <div class="section-head">
+          <h2>A phased path to a stronger experience</h2>
+        </div>
+        <div class="stack">
+          <div class="card phase">
+            <div class="phase-num">P1</div>
+            <div>
+              <h3 style="text-transform:none; font-family:var(--font-display); font-size:20px; letter-spacing:-.01em; margin-bottom:8px;">Phase 1 · Quick Wins</h3>
+              <p style="margin:0;">Improve product configurations, dealer messaging, fix broken links</p>
+            </div>
+          </div>
+          <div class="card phase">
+            <div class="phase-num">P2</div>
+            <div>
+              <h3 style="text-transform:none; font-family:var(--font-display); font-size:20px; letter-spacing:-.01em; margin-bottom:8px;">Phase 2 · Customer Decision Support</h3>
+              <p style="margin:0;">Product comparison, compatibility guidance, buying assistance</p>
+            </div>
+          </div>
+          <div class="card phase">
+            <div class="phase-num">P3</div>
+            <div>
+              <h3 style="text-transform:none; font-family:var(--font-display); font-size:20px; letter-spacing:-.01em; margin-bottom:8px;">Phase 3 · Experience Optimization</h3>
+              <p style="margin:0;">Continuous monitoring, analytics, performance improvements</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STRATEGIC DISCUSSION AREA ===== -->
+  <section id="discussion">
+    <div class="divider"><span>Strategic Discussion Area</span></div>
+    <h2>Strengthening Dealer Enablement &amp; Marketplace Operations</h2>
+
+    <div class="callout brand" style="margin-top:24px;">
+      <div class="c-title">Context</div>
+      <p>STIHL's dealer network is central to its business model, and the recent launch of its dealer-enabled marketplace represents a significant step in its digital evolution. As dealer onboarding continues, there may be opportunities to further strengthen the experiences and operational workflows that support dealer participation and long-term marketplace success.</p>
+    </div>
+    <p>As this review was limited to publicly accessible customer journeys, the dealer onboarding and management experience was outside the scope of this assessment. The observations below are therefore intended as strategic considerations rather than assessments of the current experience.</p>
+
+    <div class="grid cols-2" style="margin-top:16px;">
+      <div class="card">
+        <h3>How Leading Dealer Networks Approach This</h3>
+        <p>Leading dealer-led and marketplace businesses increasingly invest in capabilities that simplify dealer enablement and support long-term operational efficiency.</p>
+        <h4>Examples include:</h4>
+        <ul class="mini-list">
+          <li>Streamlined dealer onboarding journeys</li>
+          <li>Self-service dealer portals</li>
+          <li>Inventory and catalog management</li>
+          <li>Order and fulfillment workflows</li>
+          <li>Dealer performance dashboards</li>
+          <li>Training and knowledge resources</li>
+          <li>Operational insights and reporting</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Strategic Considerations</h3>
+        <p>As STIHL continues to expand its marketplace ecosystem, potential areas to explore could include:</p>
+        <ul class="mini-list">
+          <li>Simplifying dealer onboarding and activation journeys</li>
+          <li>Improving operational visibility for dealers</li>
+          <li>Supporting dealers with self-service tools and guidance</li>
+          <li>Creating a consistent experience across customer and dealer touchpoints</li>
+          <li>Identifying opportunities to improve dealer engagement throughout the marketplace lifecycle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <div class="c-title">Why This Could Matter</div>
+      <p>A seamless dealer experience can contribute to faster marketplace adoption, improved operational efficiency, and a stronger customer experience across the dealer network.</p>
+    </div>
+  </section>
+
+  <!-- ===== CLOSING ===== -->
+  <section id="closing">
+    <div class="hero" style="margin-bottom:0;">
+      <span class="eyebrow">In Closing</span>
+      <h2 style="margin-bottom:24px;">Supporting the Next Phase of STIHL's Digital Experience</h2>
+      <p style="color:var(--text-soft);">STIHL already delivers a strong digital experience that reflects the quality, reliability, and trust associated with its brand. The opportunities identified in this assessment are intended to build on that strong foundation by reducing customer friction, improving purchase confidence, and strengthening dealer-supported journeys.</p>
+      <p style="color:var(--text-soft); margin-bottom:0;">Many of these opportunities extend beyond interface enhancements into broader experience design, service design, and digital strategy. By continuously refining key customer touchpoints and aligning digital experiences with evolving customer expectations, STIHL can further enhance engagement, support its dealer network, and reinforce its position as a leader in the outdoor power equipment industry.</p>
+    </div>
+  </section>
+
+  <footer>
+    Sensitive &amp; Confidential · Happening © 2026
+  </footer>
+</main>
+
+<div class="credit-bar">
+  <div class="credit-track">
+    <span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span>
+    <span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span><span class="credit-item"><a href="https://happening.design/" target="_blank" rel="noopener">happening.design</a><span>&middot; Made with <span class="heart">&#9829;</span> by</span></span>
+  </div>
+</div>
+
+<script>
+  // Theme toggle with system preference default
+  const root = document.documentElement;
+  const btn = document.getElementById('themeToggle');
+  const label = document.getElementById('themeLabel');
+  const icon = document.getElementById('themeIcon');
+  const sun = '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>';
+  const moon = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>';
+
+  function apply(theme){
+    root.setAttribute('data-theme', theme);
+    const dark = theme === 'dark';
+    label.textContent = dark ? 'Light' : 'Dark';
+    icon.innerHTML = dark ? sun : moon;
+  }
+  apply('light');
+
+  btn.addEventListener('click', () => {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // Elegant section reveal on scroll
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const sections = document.querySelectorAll('main > section');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -80px 0px' });
+    sections.forEach((section) => {
+      section.classList.add('reveal');
+      revealObserver.observe(section);
+    });
+  }
+
+  // Reading progress
+  const bar = document.getElementById('progress');
+  function onScroll(){
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight);
+    bar.style.width = Math.min(100, Math.max(0, scrolled * 100)) + '%';
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
